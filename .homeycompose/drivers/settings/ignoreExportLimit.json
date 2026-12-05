@@ -1,0 +1,35 @@
+{
+  "id": "ignoreExportLimit",
+  "type": "checkbox",
+  "value": false,
+  "label": {
+    "en": "Ignore export limitation",
+    "nl": "Terugleverbegrenzing negeren",
+    "de": "Einspeisebegrenzung ignorieren",
+    "fr": "Ignorer la limitation d'injection",
+    "es": "Ignorar la limitación de inyección",
+    "it": "Ignora la limitazione di immissione",
+    "da": "Ignorer leveringsbegrænsning",
+    "sv": "Ignorera inmatningsbegränsning",
+    "no": "Ignorer innmatingsbegrensning",
+    "pl": "Ignoruj ograniczenie oddawania",
+    "ru": "Игнорировать ограничение отдачи",
+    "ar": "تجاهل تحديد التصدير",
+    "ko": "송전 제한 무시"
+  },
+  "hint": {
+    "en": "Allows remote battery control while export limitation is on in the inverter.",
+    "nl": "Staat batterijsturing op afstand toe terwijl terugleverbegrenzing in de omvormer aanstaat.",
+    "de": "Erlaubt die Fernsteuerung der Batterie, während die Einspeisebegrenzung im Wechselrichter aktiv ist.",
+    "fr": "Autorise le contrôle à distance de la batterie lorsque la limitation d'injection est active dans l'onduleur.",
+    "es": "Permite el control remoto de la batería con la limitación de inyección activa en el inversor.",
+    "it": "Consente il controllo remoto della batteria con la limitazione di immissione attiva nell'inverter.",
+    "da": "Tillader fjernstyring af batteriet, mens leveringsbegrænsning er slået til i inverteren.",
+    "sv": "Tillåter fjärrstyrning av batteriet medan inmatningsbegränsning är på i växelriktaren.",
+    "no": "Tillater fjernstyring av batteriet mens innmatingsbegrensning er på i inverteren.",
+    "pl": "Zezwala na zdalne sterowanie akumulatorem przy włączonym ograniczeniu oddawania w falowniku.",
+    "ru": "Разрешает удалённое управление аккумулятором при включённом ограничении отдачи в инверторе.",
+    "ar": "يسمح بالتحكم عن بعد في البطارية أثناء تفعيل تحديد التصدير في العاكس.",
+    "ko": "인버터의 송전 제한이 켜져 있어도 배터리 원격 제어를 허용합니다."
+  }
+}

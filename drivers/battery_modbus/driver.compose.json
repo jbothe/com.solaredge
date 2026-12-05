@@ -90,6 +90,24 @@
           }
         },
         {
+          "id": "self_use_limit",
+          "title": {
+            "en": "Self-use, max. power",
+            "nl": "Eigen verbruik, max. vermogen",
+            "de": "Eigenverbrauch, max. Leistung",
+            "fr": "Autoconsommation, puissance max.",
+            "es": "Autoconsumo, potencia máx.",
+            "it": "Autoconsumo, potenza max.",
+            "da": "Eget forbrug, maks. effekt",
+            "sv": "Egenanvändning, max. effekt",
+            "no": "Egetforbruk, maks. effekt",
+            "pl": "Autokonsumpcja, moc maks.",
+            "ru": "Собственное потребление, макс. мощность",
+            "ar": "الاستهلاك الذاتي، أقصى قدرة",
+            "ko": "자가 소비, 최대 출력"
+          }
+        },
+        {
           "id": "time_of_use",
           "title": {
             "en": "Time of use",
@@ -177,6 +195,24 @@
             "ru": "Заряд только от солнца",
             "ar": "الشحن من الطاقة الشمسية فقط",
             "ko": "태양광으로만 충전"
+          }
+        },
+        {
+          "id": "external",
+          "title": {
+            "en": "Other control",
+            "nl": "Andere sturing",
+            "de": "Andere Steuerung",
+            "fr": "Autre pilotage",
+            "es": "Otro control",
+            "it": "Altro controllo",
+            "da": "Anden styring",
+            "sv": "Annan styrning",
+            "no": "Annen styring",
+            "pl": "Inne sterowanie",
+            "ru": "Другое управление",
+            "ar": "تحكم آخر",
+            "ko": "다른 제어"
           }
         }
       ]

@@ -327,13 +327,15 @@ const CASES = [
       battery_min_soc: 0.06,
       'meter_power.charged': null,
     }],
-    // the dump shows no advanced power control: remote control is refused, nothing written
+    // the dump shows no advanced power control: remote control runs with a warning, gone after it
     scenario: {
       battery_modbus: async ({ device, holding, name }) => {
         if (!device.hasCapability('target_power')) return;
-        const refused = await act(device, { target_power: 1000 });
-        check(refused?.message === device.homey.__('errors.advancedPowerControlOff'), `${name}: ${refused?.message}`);
-        check(holding[0xe004] === 2, `${name}: storage mode ${holding[0xe004]} after a refusal`);
+        check(await act(device, { target_power: 1000 }) === null, `${name}: refused without advanced power control`);
+        check(holding[0xe004] === 4 && holding[0xe00d] === 3, `${name}: charge command ${holding[0xe004]} ${holding[0xe00d]}`);
+        check(device.warning === device.homey.__('errors.advancedPowerControlOff'), `${name}: warning ${device.warning}`);
+        await act(device, { target_power_mode: 'time_of_use' });
+        check(holding[0xe004] === 2 && device.warning === null, `${name}: back to ${holding[0xe004]}, warning ${device.warning}`);
       },
     },
   },
@@ -384,15 +386,50 @@ const CASES = [
         device.problems.splice(logged); // the 'action failed' log line of the refusal
         holding[0xe000] = exportControl; // eslint-disable-line no-param-reassign
         check(refusal === device.homey.__('errors.exportLimitActive'), `${name}: charge limit refused with ${refusal}`);
+        // the user's opt-out runs it with export limitation on; turning it off stops it at the next keep-alive
+        holding[0xe000] = 1; // eslint-disable-line no-param-reassign
+        await device.setSettings({ ignoreExportLimit: true });
+        check(await act(device, { target_power: 1000 }) === null, `${name}: refused with ignoreExportLimit on`);
+        check(holding[0xe00d] === 3 && floatAt(holding, 0xe00e) === 1000, `${name}: opted-out charge ${holding[0xe00d]} ${floatAt(holding, 0xe00e)}`);
+        check(device.warning === device.homey.__('errors.exportLimitIgnored'), `${name}: opt-out warning ${device.warning}`);
+        await device.setSettings({ ignoreExportLimit: false });
+        await device.keepAlive();
+        check(holding[0xe004] === 1 && device.getCapabilityValue('target_power_mode') === 'self_use',
+          `${name}: opt-out off left storage mode ${holding[0xe004]}, mode ${device.getCapabilityValue('target_power_mode')}`);
+        check(device.warning === null, `${name}: warning ${device.warning} after the opt-out ended`);
+        holding[0xe00d] = 0; // eslint-disable-line no-param-reassign
+        await device.keepAlive();
+        check(holding[0xe00d] === 0, `${name}: keep-alive renewed remote control after the opt-out ended (${holding[0xe00d]})`);
+        // remote control from time of use ends in time of use
+        holding[0xe000] = exportControl; // eslint-disable-line no-param-reassign
+        await act(device, { target_power_mode: 'time_of_use' });
+        await act(device, { target_power_mode: 'force_charge' });
+        holding[0xe000] = 1; // eslint-disable-line no-param-reassign
+        await device.keepAlive();
+        check(holding[0xe004] === 2, `${name}: stopped remote control in storage mode ${holding[0xe004]}, not time of use`);
+        holding[0xe000] = exportControl; // eslint-disable-line no-param-reassign
+        await act(device, { target_power_mode: 'self_use' });
+        await act(device, { target_power: 1000 });
+        holding[0xe000] = exportControl; // eslint-disable-line no-param-reassign
         // someone else left remote control: the limit is kept, the mode not taken back
         holding[0xe004] = 1; // eslint-disable-line no-param-reassign
         await device.runAction('powerLimit', { direction: 'charge', watts: 2000 });
         check(holding[0xe004] === 1, `${name}: a charge limit took back remote control (${holding[0xe004]})`);
+        // ... and then another takes it: shown as 'external', which cannot be chosen
+        await device.poll();
         holding[0xe004] = 4; // eslint-disable-line no-param-reassign
+        await device.poll();
+        check(device.getCapabilityValue('target_power_mode') === 'external', `${name}: remote control by another shows ${device.getCapabilityValue('target_power_mode')}`);
+        check((await act(device, { target_power_mode: 'external' }))?.message === device.homey.__('errors.notSupported') && holding[0xe004] === 4,
+          `${name}: 'external' was accepted (storage mode ${holding[0xe004]})`);
         await act(device, { target_power_mode: 'pv_charge_only' });
-        check(holding[0xe004] === 4 && holding[0xe00d] === 1 && floatAt(holding, 0xe00e) === 2000, `${name}: pv charge only ${holding[0xe00d]} ${floatAt(holding, 0xe00e)}`);
+        check(holding[0xe004] === 4 && holding[0xe00d] === 7 && floatAt(holding, 0xe010) === 0, `${name}: pv charge only ${holding[0xe00d]} ${floatAt(holding, 0xe010)}`);
         await device.poll();
         check(device.getCapabilityValue('target_power_mode') === 'pv_charge_only', `${name}: mode ${device.getCapabilityValue('target_power_mode')}`);
+        await device.runAction('powerLimit', { direction: 'discharge', watts: 1200 });
+        await act(device, { target_power_mode: 'self_use_limit' });
+        check(holding[0xe00d] === 7 && floatAt(holding, 0xe00e) === 2000 && floatAt(holding, 0xe010) === 1200,
+          `${name}: self-use max. power ${holding[0xe00d]} ${floatAt(holding, 0xe00e)} ${floatAt(holding, 0xe010)}`);
         await device.runAction('powerLimit', { direction: 'discharge', watts: 0 });
         await act(device, { target_power: -1500 });
         check(holding[0xe00d] === 0, `${name}: discharge limit 0 still discharges (${holding[0xe00d]})`);
@@ -401,6 +438,9 @@ const CASES = [
         await settle(device);
         await device.releaseControls();
         check(holding[0xe00d] === 1, `${name}: release left command mode ${holding[0xe00d]}`);
+        check(holding[0xe004] === 4, `${name}: an app stop left remote control (${holding[0xe004]})`);
+        await device.releaseControls({ deleted: true });
+        check(holding[0xe004] === 1, `${name}: a deleted device left storage mode ${holding[0xe004]}`);
         await act(device, { target_power_mode: 'self_use' });
         await device.poll();
         check(holding[0xe004] === 1 && device.getCapabilityValue('target_power_mode') === 'self_use', `${name}: back to self-use ${holding[0xe004]}`);
@@ -646,6 +686,7 @@ const unitChecks = async () => {
     base: 0,
     log() {},
     getName: () => 'battery',
+    hasCapability: () => false,
     getStoreValue: (key) => store[key] ?? null,
     setStoreValue: async (key, value) => {
       store[key] = value;
@@ -711,6 +752,7 @@ const unitChecks = async () => {
   const pairStore = { chargedLast: 6 };
   const pair = {
     ...device,
+    counterLast: undefined, // its own device: nothing counted in memory yet
     detected: { batteries: [0, 256] },
     getStoreValue: (key) => pairStore[key] ?? null,
     setStoreValue: async (key, value) => {

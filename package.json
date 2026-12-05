@@ -1,18 +1,18 @@
 {
   "name": "com.solaredge",
-  "version": "2.2.0",
+  "version": "2.3.1",
   "main": "app.js",
   "engines": {
     "node": ">=22.0.0"
   },
   "scripts": {
     "lint": "eslint --ext .js,.ts --ignore-path .gitignore .",
-    "test": "node test/check-manifests.js && node test/migration.js && node test/capture-log.js && node test/devices.js && node test/flows.js && node test/forecast.js && node test/energy.js && node test/timing.js && node test/cloud-client.js && node test/credentials.js && node test/responses.js && node test/modbus-client.js && node test/modbus.js"
+    "test": "node test/check-manifests.js && node test/migration.js && node test/capture-log.js && node test/devices.js && node test/flows.js && node test/forecast.js && node test/energy.js && node test/timing.js && node test/cloud-client.js && node test/credentials.js && node test/responses.js && node test/modbus-client.js && node test/modbus.js && (test ! -f ../.agents/sync/sync-shared.js || node ../.agents/sync/sync-shared.js check com.solaredge)"
   },
   "devDependencies": {
-    "@types/homey": "npm:homey-apps-sdk-v3-types@beta",
+    "@types/homey": "npm:homey-apps-sdk-v3-types@^1.8.3",
     "eslint": "^8.57.1",
     "eslint-config-athom": "^4.0.2",
-    "homey-lib": "^2.52.3"
+    "homey-lib": "^2.53.0"
   }
 }

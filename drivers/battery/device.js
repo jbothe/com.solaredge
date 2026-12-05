@@ -112,7 +112,7 @@ module.exports = class SolarEdgeBatteryDevice extends CommonDevice {
       ['meter_power.discharged', 'storageDischarged', distribution?.destinations?.total],
     ]) {
       // eslint-disable-next-line no-await-in-loop
-      if (typeof total === 'number' && total > 0) await this.setCapability(capability, await this.monotonic(name, total / 1000));
+      if (typeof total === 'number' && total > 0) await this.setCapability(capability, await this.monotonic(name, total / 1000, capability));
     }
   }
 

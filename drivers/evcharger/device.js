@@ -151,7 +151,7 @@ module.exports = class SolarEdgeEVChargerDevice extends CommonDevice {
       }
     });
     // a total that falls (a vehicle removed with its sessions, assumed): monotonic() keeps the Energy meter rising
-    await this.setCapability('meter_power.charged', await this.monotonic('charged', totalCharged / 1000));
+    await this.setCapability('meter_power.charged', await this.monotonic('charged', totalCharged / 1000, 'meter_power.charged'));
   }
 
   /**

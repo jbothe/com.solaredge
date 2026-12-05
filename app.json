@@ -1,7 +1,7 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "bothe.family.solaredge",
-  "version": "2.2.0",
+  "version": "2.3.1",
   "compatibility": ">=12.13.0",
   "brandColor": "#D82F37",
   "sdk": 3,
@@ -1619,19 +1619,19 @@
           "ko": "최대 충전 전력을 [[watts]] W로 설정"
         },
         "hint": {
-          "en": "The battery never charges faster than this in the modes Homey runs (Homey, Force charge, Charge from solar only). Self-use, Time of use and Backup ignore it. A value at or above the battery's rating removes the limit.",
-          "nl": "De batterij laadt nooit sneller dan dit in de modi die Homey aanstuurt (Homey, Geforceerd laden, Alleen laden van zon). Eigen verbruik, Tijdprofiel en Back-up negeren het. Een waarde gelijk aan of boven het vermogen van de batterij heft de limiet op.",
-          "de": "Die Batterie lädt in den von Homey gesteuerten Modi (Homey, Zwangsladung, Nur mit Solarstrom laden) nie schneller. Eigenverbrauch, Zeitprofil und Notstromreserve ignorieren es. Ein Wert ab der Nennleistung der Batterie hebt das Limit auf.",
-          "fr": "La batterie ne charge jamais plus vite dans les modes pilotés par Homey (Homey, Charge forcée, Charger uniquement au solaire). Autoconsommation, Profil horaire et Secours l'ignorent. Une valeur égale ou supérieure à la puissance de la batterie supprime la limite.",
-          "es": "La batería nunca carga más rápido en los modos que controla Homey (Homey, Carga forzada, Cargar solo con solar). Autoconsumo, Perfil horario y Respaldo lo ignoran. Un valor igual o superior a la potencia de la batería elimina el límite.",
-          "it": "La batteria non carica mai più velocemente nelle modalità gestite da Homey (Homey, Carica forzata, Carica solo da solare). Autoconsumo, Profilo orario e Backup lo ignorano. Un valore pari o superiore alla potenza della batteria rimuove il limite.",
-          "da": "Batteriet oplader aldrig hurtigere i de tilstande Homey styrer (Homey, Tvungen opladning, Kun opladning fra sol). Eget forbrug, Tidsprofil og Backup ignorerer det. En værdi på eller over batteriets effekt fjerner grænsen.",
-          "sv": "Batteriet laddar aldrig snabbare i de lägen Homey styr (Homey, Tvingad laddning, Ladda endast från sol). Egenanvändning, Tidsprofil och Reserv ignorerar det. Ett värde på eller över batteriets effekt tar bort gränsen.",
-          "no": "Batteriet lader aldri raskere i modusene Homey styrer (Homey, Tvungen lading, Lad kun fra sol). Egetforbruk, Tidsprofil og Reserve ignorerer det. En verdi på eller over batteriets effekt fjerner grensen.",
-          "pl": "Akumulator nigdy nie ładuje się szybciej w trybach sterowanych przez Homey (Homey, Wymuszone ładowanie, Ładuj tylko z PV). Autokonsumpcja, Profil czasowy i Rezerwa to ignorują. Wartość równa lub wyższa od mocy akumulatora znosi limit.",
-          "ru": "В режимах под управлением Homey (Homey, Принудительный заряд, Заряд только от солнца) аккумулятор не заряжается быстрее. Собственное потребление, Профиль по времени и Резерв это игнорируют. Значение не ниже мощности аккумулятора снимает лимит.",
-          "ar": "لا تُشحن البطارية أسرع من ذلك في الأوضاع التي يتحكم بها Homey (Homey، شحن إجباري، الشحن من الطاقة الشمسية فقط). تتجاهله أوضاع الاستهلاك الذاتي والملف الزمني والاحتياطي. القيمة المساوية لقدرة البطارية أو الأعلى منها تلغي الحد.",
-          "ko": "Homey가 제어하는 모드(Homey, 강제 충전, 태양광으로만 충전)에서는 배터리가 이보다 빠르게 충전되지 않습니다. 자가 소비, 시간대 프로필, 백업 모드는 이를 무시합니다. 배터리 정격 이상의 값은 한도를 해제합니다."
+          "en": "Only applies in the modes Homey and Force charge.",
+          "nl": "Geldt alleen in de modi Homey en Geforceerd laden.",
+          "de": "Gilt nur in den Modi Homey und Zwangsladung.",
+          "fr": "S'applique uniquement aux modes Homey et Charge forcée.",
+          "es": "Solo se aplica en los modos Homey y Carga forzada.",
+          "it": "Vale solo nelle modalità Homey e Carica forzata.",
+          "da": "Gælder kun i tilstandene Homey og Tvungen opladning.",
+          "sv": "Gäller bara i lägena Homey och Tvingad laddning.",
+          "no": "Gjelder bare i modusene Homey og Tvungen lading.",
+          "pl": "Działa tylko w trybach Homey i Wymuszone ładowanie.",
+          "ru": "Действует только в режимах «Homey» и «Принудительный заряд».",
+          "ar": "يسري فقط في وضعي Homey وشحن إجباري.",
+          "ko": "Homey 및 강제 충전 모드에서만 적용됩니다."
         },
         "args": [
           {
@@ -1823,19 +1823,19 @@
           "ko": "최대 방전 전력을 [[watts]] W로 설정"
         },
         "hint": {
-          "en": "The battery never discharges faster than this in the modes Homey runs (Homey, Force discharge); 0 W stops discharging. Self-use, Time of use and Backup ignore it. A value at or above the battery's rating removes the limit.",
-          "nl": "De batterij ontlaadt nooit sneller dan dit in de modi die Homey aanstuurt (Homey, Geforceerd ontladen); 0 W stopt het ontladen. Eigen verbruik, Tijdprofiel en Back-up negeren het. Een waarde gelijk aan of boven het vermogen van de batterij heft de limiet op.",
-          "de": "Die Batterie entlädt in den von Homey gesteuerten Modi (Homey, Zwangsentladung) nie schneller; 0 W stoppt das Entladen. Eigenverbrauch, Zeitprofil und Notstromreserve ignorieren es. Ein Wert ab der Nennleistung der Batterie hebt das Limit auf.",
-          "fr": "La batterie ne se décharge jamais plus vite dans les modes pilotés par Homey (Homey, Décharge forcée) ; 0 W arrête la décharge. Autoconsommation, Profil horaire et Secours l'ignorent. Une valeur égale ou supérieure à la puissance de la batterie supprime la limite.",
-          "es": "La batería nunca se descarga más rápido en los modos que controla Homey (Homey, Descarga forzada); 0 W detiene la descarga. Autoconsumo, Perfil horario y Respaldo lo ignoran. Un valor igual o superior a la potencia de la batería elimina el límite.",
-          "it": "La batteria non si scarica mai più velocemente nelle modalità gestite da Homey (Homey, Scarica forzata); 0 W interrompe la scarica. Autoconsumo, Profilo orario e Backup lo ignorano. Un valore pari o superiore alla potenza della batteria rimuove il limite.",
-          "da": "Batteriet aflader aldrig hurtigere i de tilstande Homey styrer (Homey, Tvungen afladning); 0 W stopper afladningen. Eget forbrug, Tidsprofil og Backup ignorerer det. En værdi på eller over batteriets effekt fjerner grænsen.",
-          "sv": "Batteriet laddar aldrig ur snabbare i de lägen Homey styr (Homey, Tvingad urladdning); 0 W stoppar urladdningen. Egenanvändning, Tidsprofil och Reserv ignorerar det. Ett värde på eller över batteriets effekt tar bort gränsen.",
-          "no": "Batteriet lader aldri ut raskere i modusene Homey styrer (Homey, Tvungen utlading); 0 W stopper utladingen. Egetforbruk, Tidsprofil og Reserve ignorerer det. En verdi på eller over batteriets effekt fjerner grensen.",
-          "pl": "Akumulator nigdy nie rozładowuje się szybciej w trybach sterowanych przez Homey (Homey, Wymuszone rozładowanie); 0 W zatrzymuje rozładowanie. Autokonsumpcja, Profil czasowy i Rezerwa to ignorują. Wartość równa lub wyższa od mocy akumulatora znosi limit.",
-          "ru": "В режимах под управлением Homey (Homey, Принудительный разряд) аккумулятор не разряжается быстрее; 0 Вт останавливает разряд. Собственное потребление, Профиль по времени и Резерв это игнорируют. Значение не ниже мощности аккумулятора снимает лимит.",
-          "ar": "لا تُفرَّغ البطارية أسرع من ذلك في الأوضاع التي يتحكم بها Homey (Homey، تفريغ إجباري)؛ 0 واط يوقف التفريغ. تتجاهله أوضاع الاستهلاك الذاتي والملف الزمني والاحتياطي. القيمة المساوية لقدرة البطارية أو الأعلى منها تلغي الحد.",
-          "ko": "Homey가 제어하는 모드(Homey, 강제 방전)에서는 배터리가 이보다 빠르게 방전되지 않습니다. 0 W이면 방전을 멈춥니다. 자가 소비, 시간대 프로필, 백업 모드는 이를 무시합니다. 배터리 정격 이상의 값은 한도를 해제합니다."
+          "en": "Applies only in the modes Homey controls, not in Self-use, Time of use or Backup. 0 W stops discharging.",
+          "nl": "Geldt alleen in de modi die Homey aanstuurt, niet in Eigen verbruik, Tijdprofiel of Back-up. 0 W stopt het ontladen.",
+          "de": "Gilt nur in den von Homey gesteuerten Modi, nicht in Eigenverbrauch, Zeitprofil oder Notstromreserve. 0 W stoppt das Entladen.",
+          "fr": "S'applique uniquement aux modes pilotés par Homey, pas à Autoconsommation, Profil horaire ou Secours. 0 W arrête la décharge.",
+          "es": "Solo se aplica en los modos que controla Homey, no en Autoconsumo, Perfil horario o Respaldo. 0 W detiene la descarga.",
+          "it": "Vale solo nelle modalità gestite da Homey, non in Autoconsumo, Profilo orario o Backup. 0 W interrompe la scarica.",
+          "da": "Gælder kun i de tilstande Homey styrer, ikke i Eget forbrug, Tidsprofil eller Backup. 0 W stopper afladningen.",
+          "sv": "Gäller bara i de lägen Homey styr, inte i Egenanvändning, Tidsprofil eller Reserv. 0 W stoppar urladdningen.",
+          "no": "Gjelder bare i modusene Homey styrer, ikke i Egetforbruk, Tidsprofil eller Reserve. 0 W stopper utladingen.",
+          "pl": "Działa tylko w trybach sterowanych przez Homey, nie w trybach Autokonsumpcja, Profil czasowy i Rezerwa. 0 W zatrzymuje rozładowanie.",
+          "ru": "Действует только в режимах под управлением Homey, но не в режимах «Собственное потребление», «Профиль по времени» и «Резерв». 0 Вт останавливает разряд.",
+          "ar": "يسري فقط في الأوضاع التي يتحكم بها Homey، وليس في الاستهلاك الذاتي وملف زمني واحتياطي. 0 واط يوقف التفريغ.",
+          "ko": "Homey가 제어하는 모드에서만 적용되며 자가 소비, 시간대 프로필, 백업 모드에는 적용되지 않습니다. 0 W이면 방전을 멈춥니다."
         },
         "args": [
           {
@@ -2407,6 +2407,24 @@
               }
             },
             {
+              "id": "self_use_limit",
+              "title": {
+                "en": "Self-use, max. power",
+                "nl": "Eigen verbruik, max. vermogen",
+                "de": "Eigenverbrauch, max. Leistung",
+                "fr": "Autoconsommation, puissance max.",
+                "es": "Autoconsumo, potencia máx.",
+                "it": "Autoconsumo, potenza max.",
+                "da": "Eget forbrug, maks. effekt",
+                "sv": "Egenanvändning, max. effekt",
+                "no": "Egetforbruk, maks. effekt",
+                "pl": "Autokonsumpcja, moc maks.",
+                "ru": "Собственное потребление, макс. мощность",
+                "ar": "الاستهلاك الذاتي، أقصى قدرة",
+                "ko": "자가 소비, 최대 출력"
+              }
+            },
+            {
               "id": "time_of_use",
               "title": {
                 "en": "Time of use",
@@ -2494,6 +2512,24 @@
                 "ru": "Заряд только от солнца",
                 "ar": "الشحن من الطاقة الشمسية فقط",
                 "ko": "태양광으로만 충전"
+              }
+            },
+            {
+              "id": "external",
+              "title": {
+                "en": "Other control",
+                "nl": "Andere sturing",
+                "de": "Andere Steuerung",
+                "fr": "Autre pilotage",
+                "es": "Otro control",
+                "it": "Altro controllo",
+                "da": "Anden styring",
+                "sv": "Annan styrning",
+                "no": "Annen styring",
+                "pl": "Inne sterowanie",
+                "ru": "Другое управление",
+                "ar": "تحكم آخر",
+                "ko": "다른 제어"
               }
             }
           ]
@@ -3004,6 +3040,41 @@
                 "ru": "Лимит разряда (Flow)",
                 "ar": "حد التفريغ (Flow)",
                 "ko": "방전 한도 (Flow)"
+              }
+            },
+            {
+              "id": "ignoreExportLimit",
+              "type": "checkbox",
+              "value": false,
+              "label": {
+                "en": "Ignore export limitation",
+                "nl": "Terugleverbegrenzing negeren",
+                "de": "Einspeisebegrenzung ignorieren",
+                "fr": "Ignorer la limitation d'injection",
+                "es": "Ignorar la limitación de inyección",
+                "it": "Ignora la limitazione di immissione",
+                "da": "Ignorer leveringsbegrænsning",
+                "sv": "Ignorera inmatningsbegränsning",
+                "no": "Ignorer innmatingsbegrensning",
+                "pl": "Ignoruj ograniczenie oddawania",
+                "ru": "Игнорировать ограничение отдачи",
+                "ar": "تجاهل تحديد التصدير",
+                "ko": "송전 제한 무시"
+              },
+              "hint": {
+                "en": "Allows remote battery control while export limitation is on in the inverter.",
+                "nl": "Staat batterijsturing op afstand toe terwijl terugleverbegrenzing in de omvormer aanstaat.",
+                "de": "Erlaubt die Fernsteuerung der Batterie, während die Einspeisebegrenzung im Wechselrichter aktiv ist.",
+                "fr": "Autorise le contrôle à distance de la batterie lorsque la limitation d'injection est active dans l'onduleur.",
+                "es": "Permite el control remoto de la batería con la limitación de inyección activa en el inversor.",
+                "it": "Consente il controllo remoto della batteria con la limitazione di immissione attiva nell'inverter.",
+                "da": "Tillader fjernstyring af batteriet, mens leveringsbegrænsning er slået til i inverteren.",
+                "sv": "Tillåter fjärrstyrning av batteriet medan inmatningsbegränsning är på i växelriktaren.",
+                "no": "Tillater fjernstyring av batteriet mens innmatingsbegrensning er på i inverteren.",
+                "pl": "Zezwala na zdalne sterowanie akumulatorem przy włączonym ograniczeniu oddawania w falowniku.",
+                "ru": "Разрешает удалённое управление аккумулятором при включённом ограничении отдачи в инверторе.",
+                "ar": "يسمح بالتحكم عن بعد في البطارية أثناء تفعيل تحديد التصدير في العاكس.",
+                "ko": "인버터의 송전 제한이 켜져 있어도 배터리 원격 제어를 허용합니다."
               }
             }
           ]
@@ -6988,7 +7059,7 @@
       "setable": true,
       "insights": false,
       "uiComponent": "slider",
-      "icon": "./assets/battery_soc.svg"
+      "icon": "./assets/battery_soc_limit.svg"
     },
     "battery_soc": {
       "type": "number",

@@ -38,7 +38,7 @@ Live power updates every 5 seconds or more, as set in the device settings (the s
 - **Meter (Modbus):** power and voltage per phase, and the imported and exported energy.
 - **Battery (Modbus):** all batteries of an inverter together: charge and discharge power, state of charge, state of health and energy counters. You can control charging and discharging and set the backup reserve, if your inverter has storage control over Modbus:
   - SolarEdge enables battery data over Modbus per inverter. Without it, the battery device cannot be added, or it has no controls. Ask your installer or SolarEdge support to enable it.
-  - Charging and discharging from Homey also needs advanced power control in the inverter, and export limitation must be off. Ask your installer to set this up.
+  - Charging and discharging from Homey does not run while export limitation is on in the inverter. The battery setting 'Ignore export limitation' allows it anyway; the export can then exceed the site limit. Without advanced power control in the inverter, battery control may not work: the device shows a warning. Ask your installer.
 - **EV Charger (Modbus):** the SolarEdge Home EV Charger. You can start and stop charging, set the charging power and set an energy limit for a session.
 
 Modbus TCP must be enabled on the inverter (your installer can do this in SetApp). Use only one Modbus client at a time on the same inverter.

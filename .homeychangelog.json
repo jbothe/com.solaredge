@@ -76,5 +76,14 @@
   },
   "2.2.0": {
     "en": "Added Modbus battery charge and discharge limits. Added PV charge only mode. Fixed Modbus PV power during battery activity. Improved polling of multiple inverters. Minor other fixes and improvements."
+  },
+  "2.2.1": {
+    "en": "Battery control also works without advanced power control. Added setting to ignore export limitation. The battery returns to its previous mode after Homey control. Improved Modbus discovery."
+  },
+  "2.3.0": {
+    "en": "Added battery mode Self-use, max. power. Charge from solar only now charges from spare solar. Minor other fixes and improvements."
+  },
+  "2.3.1": {
+    "en": "Poll interval is now the same for all Modbus devices on one connection. Better logging of SolarEdge connection limits. Minor fixes."
   }
 }
