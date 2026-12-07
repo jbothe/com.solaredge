@@ -885,11 +885,73 @@ const rediscovery = async () => {
   }
 };
 
+/**
+ * The inverter and battery of one SolarEdge server got a new DHCP address, and the inverter
+ * announces nothing over mDNS (an SE5000 with CPU firmware 3.2016 stayed at its old address for
+ * 14 hours): rediscovery finds both by a scan. One at a time, so the second is found over the
+ * first's pooled connection: the server, which takes one Modbus client, sees no second connection.
+ */
+const rediscoveryByScan = async () => {
+  const holding = load('issue944_u1');
+  const server = await serve(holding);
+  const { port } = server.address();
+  let connections = 0;
+  server.on('connection', () => {
+    connections += 1;
+  });
+  try {
+    const devices = [];
+    for (const driverId of ['inverter_modbus', 'battery_modbus']) {
+      const driver = loadDriver(driverId);
+      // eslint-disable-next-line no-await-in-loop
+      await driver.onInit();
+      // eslint-disable-next-line no-await-in-loop
+      const [offer] = await driver.findDevices({ host: '127.0.0.1', port, unitId: 1 });
+      // mDNS sees nothing (the harness); the scan probes only the test server's port
+      driver.scanPorts = () => [port];
+      const DeviceClass = require(path.join(ROOT, 'drivers', driverId, 'device.js')); // eslint-disable-line import/no-dynamic-require, global-require
+      const device = new DeviceClass({ driverManifest: driver.manifest, data: offer.data, settings: { ...offer.settings, host: '127.0.0.2' } });
+      device.store = structuredClone(offer.store);
+      device.driver = driver;
+      device.logged = [];
+      device.log = (message) => device.logged.push(message);
+      // eslint-disable-next-line no-await-in-loop
+      await device.connect(); // holds the old address, as an unreachable device does
+      devices.push(device);
+    }
+    const { pool } = devices[0].homey.app;
+    connections = 0;
+
+    await Promise.all(devices.map((device) => device.rediscover()));
+    for (const device of devices) {
+      check(device.getSetting('host') === '127.0.0.1' && device.getSetting('port') === port,
+        `rediscovery by scan: ${device.driver.id} at ${device.getSetting('host')}:${device.getSetting('port')}`);
+      check(device.logged.some((line) => String(line).includes('by scan')), `rediscovery by scan: ${device.driver.id} did not log it`);
+    }
+    const entry = pool.entries.get(`127.0.0.1:${port}`);
+    check(pool.entries.size === 1 && entry?.units.get(1) === 2,
+      `rediscovery by scan: pool ${[...pool.entries.keys()]}, refs ${entry?.units.get(1)}`);
+    // the first device's scan probe, then the one pooled connection both devices use
+    check(connections === 2, `rediscovery by scan: ${connections} connection(s) to the server`);
+
+    // at its address already: the scan leaves the server in use alone, nothing moves
+    connections = 0;
+    await devices[0].rediscover();
+    check(devices[0].getSetting('host') === '127.0.0.1' && connections === 0,
+      `rediscovery by scan again: at ${devices[0].getSetting('host')}, ${connections} new connection(s)`);
+    devices.forEach((device) => device.release());
+    check(pool.entries.size === 0, `rediscovery by scan: ${pool.entries.size} pooled client(s) left`);
+  } finally {
+    server.close();
+  }
+};
+
 (async () => {
   kebaIdentity();
   await unitChecks();
   await discovery();
   await rediscovery();
+  await rediscoveryByScan();
   const modbusDrivers = manifest.drivers.filter((driver) => driver.connectivity.includes('lan')).map((driver) => driver.id);
   for (const testCase of CASES) {
     const { holding } = testCase.registers
