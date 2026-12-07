@@ -336,8 +336,8 @@ const CASES = [
         check(device.warning === device.homey.__('errors.advancedPowerControlOff'), `${name}: warning ${device.warning}`);
         // the setting hides it from the next keep-alive on, and on later commands
         const hide = async (value) => {
-          await device.onSettings({ oldSettings: {}, newSettings: { hideAdvancedPowerControlWarning: value }, changedKeys: ['hideAdvancedPowerControlWarning'] });
-          await device.setSettings({ hideAdvancedPowerControlWarning: value });
+          await device.onSettings({ oldSettings: {}, newSettings: { hideBatteryControlWarnings: value }, changedKeys: ['hideBatteryControlWarnings'] });
+          await device.setSettings({ hideBatteryControlWarnings: value });
           await device.keepAlive();
         };
         await hide(true);
@@ -346,11 +346,11 @@ const CASES = [
         await hide(false);
         check(device.warning === device.homey.__('errors.advancedPowerControlOff'), `${name}: warning ${device.warning} with the setting off`);
         // a warning stored before a restart, with the setting on since: gone at the first keep-alive
-        await device.setSettings({ hideAdvancedPowerControlWarning: true });
+        await device.setSettings({ hideBatteryControlWarnings: true });
         device.remoteWarning = undefined;
         await device.keepAlive();
         check(device.warning === null, `${name}: warning ${device.warning} after a restart, setting on`);
-        await device.setSettings({ hideAdvancedPowerControlWarning: false });
+        await device.setSettings({ hideBatteryControlWarnings: false });
         await act(device, { target_power: 1000 });
         await act(device, { target_power_mode: 'time_of_use' });
         check(holding[0xe004] === 2 && device.warning === null, `${name}: back to ${holding[0xe004]}, warning ${device.warning}`);
@@ -410,6 +410,11 @@ const CASES = [
         check(await act(device, { target_power: 1000 }) === null, `${name}: refused with ignoreExportLimit on`);
         check(holding[0xe00d] === 3 && floatAt(holding, 0xe00e) === 1000, `${name}: opted-out charge ${holding[0xe00d]} ${floatAt(holding, 0xe00e)}`);
         check(device.warning === device.homey.__('errors.exportLimitIgnored'), `${name}: opt-out warning ${device.warning}`);
+        // hideBatteryControlWarnings hides this one too
+        await device.setSettings({ hideBatteryControlWarnings: true });
+        await act(device, { target_power: 1100 });
+        check(device.warning === null, `${name}: opt-out warning ${device.warning} with warnings hidden`);
+        await device.setSettings({ hideBatteryControlWarnings: false });
         await device.setSettings({ ignoreExportLimit: false });
         await device.keepAlive();
         check(holding[0xe004] === 1 && device.getCapabilityValue('target_power_mode') === 'self_use',

@@ -1,0 +1,35 @@
+{
+  "id": "hideBatteryControlWarnings",
+  "type": "checkbox",
+  "value": false,
+  "label": {
+    "en": "Hide battery control warnings",
+    "nl": "Waarschuwingen over batterijsturing verbergen",
+    "de": "Warnungen zur Batteriesteuerung ausblenden",
+    "fr": "Masquer les avertissements de pilotage de la batterie",
+    "es": "Ocultar los avisos de control de la batería",
+    "it": "Nascondi gli avvisi sul controllo della batteria",
+    "da": "Skjul advarsler om batteristyring",
+    "sv": "Dölj varningar om batteristyrning",
+    "no": "Skjul advarsler om batteristyring",
+    "pl": "Ukryj ostrzeżenia o sterowaniu akumulatorem",
+    "ru": "Скрыть предупреждения об управлении аккумулятором",
+    "ar": "إخفاء تحذيرات التحكم في البطارية",
+    "ko": "배터리 제어 경고 숨기기"
+  },
+  "hint": {
+    "en": "Hides the warnings about advanced power control and ignored export limitation, for an inverter that follows Homey's battery control anyway.",
+    "nl": "Verbergt de waarschuwingen over geavanceerde vermogensregeling en genegeerde terugleverbegrenzing, voor een omvormer die de batterijsturing van Homey toch volgt.",
+    "de": "Blendet die Warnungen zur erweiterten Leistungsregelung und zur ignorierten Einspeisebegrenzung aus, für einen Wechselrichter, der der Batteriesteuerung von Homey trotzdem folgt.",
+    "fr": "Masque les avertissements sur le contrôle de puissance avancé et la limitation d'injection ignorée, pour un onduleur qui suit quand même le pilotage de la batterie par Homey.",
+    "es": "Oculta los avisos sobre el control de potencia avanzado y la limitación de inyección ignorada, para un inversor que sigue igualmente el control de la batería de Homey.",
+    "it": "Nasconde gli avvisi sul controllo di potenza avanzato e sulla limitazione di immissione ignorata, per un inverter che segue comunque il controllo della batteria di Homey.",
+    "da": "Skjuler advarslerne om avanceret effektstyring og ignoreret leveringsbegrænsning, for en inverter, der alligevel følger Homeys batteristyring.",
+    "sv": "Döljer varningarna om avancerad effektstyrning och ignorerad inmatningsbegränsning, för en växelriktare som ändå följer Homeys batteristyrning.",
+    "no": "Skjuler advarslene om avansert effektstyring og ignorert innmatingsbegrensning, for en inverter som likevel følger Homeys batteristyring.",
+    "pl": "Ukrywa ostrzeżenia o zaawansowanej kontroli mocy i ignorowanym ograniczeniu oddawania, dla falownika, który mimo to wykonuje sterowanie akumulatorem z Homey.",
+    "ru": "Скрывает предупреждения о расширенном управлении мощностью и игнорируемом ограничении отдачи для инвертора, который всё равно выполняет управление аккумулятором от Homey.",
+    "ar": "يخفي تحذيرات التحكم المتقدم في الطاقة وتجاهل تحديد التصدير، لعاكس يتبع تحكم Homey في البطارية رغم ذلك.",
+    "ko": "고급 전력 제어 및 무시된 송전 제한 경고를 숨깁니다. Homey의 배터리 제어를 따르는 인버터용입니다."
+  }
+}

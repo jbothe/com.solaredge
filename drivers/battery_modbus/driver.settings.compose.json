@@ -106,7 +106,7 @@
         "$extends": "ignoreExportLimit"
       },
       {
-        "$extends": "hideAdvancedPowerControlWarning"
+        "$extends": "hideBatteryControlWarnings"
       }
     ]
   }
