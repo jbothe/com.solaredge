@@ -334,6 +334,14 @@ const CASES = [
         check(await act(device, { target_power: 1000 }) === null, `${name}: refused without advanced power control`);
         check(holding[0xe004] === 4 && holding[0xe00d] === 3, `${name}: charge command ${holding[0xe004]} ${holding[0xe00d]}`);
         check(device.warning === device.homey.__('errors.advancedPowerControlOff'), `${name}: warning ${device.warning}`);
+        // the setting hides it at once and on the next command
+        await device.onSettings({ oldSettings: {}, newSettings: { hideAdvancedPowerControlWarning: true }, changedKeys: ['hideAdvancedPowerControlWarning'] });
+        await device.setSettings({ hideAdvancedPowerControlWarning: true });
+        check(device.warning === null, `${name}: warning ${device.warning} with the setting on`);
+        check(await act(device, { target_power: 500 }) === null && device.warning === null, `${name}: warning ${device.warning} after a command, setting on`);
+        await device.setSettings({ hideAdvancedPowerControlWarning: false });
+        await act(device, { target_power: 1000 });
+        check(device.warning === device.homey.__('errors.advancedPowerControlOff'), `${name}: warning ${device.warning} with the setting off`);
         await act(device, { target_power_mode: 'time_of_use' });
         check(holding[0xe004] === 2 && device.warning === null, `${name}: back to ${holding[0xe004]}, warning ${device.warning}`);
       },

@@ -12,6 +12,7 @@ Connect your SolarEdge installation to [Homey](https://homey.app) and follow you
 > - **Self-sufficiency and self-consumption (today)** on the meter. Battery energy counts towards self-sufficiency only for the share of the battery's charge that came from solar.
 > - **Charged from solar / from grid (today)** on the battery.
 > - **Steady power kept current in Homey Energy:** Homey only marks a capability as updated when its value changes, and the Energy tab drops a power that has stayed the same for a while (a battery charging at a constant rate, say). A power held unchanged for 5 minutes is written 1 W towards zero and straight back. 0 W is left alone. A *power changed* Flow runs on both writes.
+> - **Hide the advanced power control warning** on the Modbus battery: a setting for an inverter that follows Homey's battery control without advanced power control. Other warnings still show.
 
 The app connects in two ways:
 

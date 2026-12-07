@@ -40,6 +40,12 @@ module.exports = class SolarEdgeBatteryModbusDevice extends ModbusDevice {
   async onSettings(event) {
     if (this.base !== 0) return;
     await super.onSettings(event);
+    // the warning goes now; it comes back with the next command once the setting is off again
+    if (event.changedKeys.includes('hideAdvancedPowerControlWarning') && event.newSettings.hideAdvancedPowerControlWarning
+      && this.remoteWarning === 'errors.advancedPowerControlOff') {
+      await this.setWarning(null);
+      this.remoteWarning = null;
+    }
   }
 
   async setControl(values) {
